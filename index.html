@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bưởi Da Xanh Vườn Phan Công Uẩn | Hái tại vườn Hòa Thịnh, giao tận nơi</title>
-<meta name="description" content="Bưởi da xanh hái tại vườn nhà Phan Công Uẩn, thôn Cảnh Tịnh, xã Hòa Thịnh. Vỏ mỏng, múi hồng, ngọt thanh. Đặt qua Zalo/điện thoại 0919 427 448.">
+<meta name="description" content="Bưởi da xanh hái tại vườn nhà Phan Công Uẩn, thôn Cảnh Tịnh, xã Hòa Thịnh. Vỏ mỏng, múi hồng, ngọt thanh. Liên hệ Zalo/điện thoại 0919 427 448.">
 <meta name="keywords" content="bưởi da xanh, bưởi Hòa Thịnh, bưởi Phú Yên, bưởi Tây Hòa, vườn bưởi, bưởi biếu Tết, mua bưởi sỉ">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bưởi Da Xanh Vườn Phan Công Uẩn">
@@ -56,7 +56,7 @@
   --bong:0 10px 30px -12px rgba(36,48,31,.25);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);background:var(--kem);line-height:1.65;font-size:16px}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -86,9 +86,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.92);backdro
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;color:var(--la)}
 .logo-dot{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--vo),0 4px 10px -4px rgba(0,0,0,.35);background:var(--vo-nhat)}
 .logo small{display:block;font-weight:400;color:var(--chu-phu);font-size:.72rem;letter-spacing:.04em}
-nav ul{display:flex;gap:1.1rem;list-style:none}
+nav ul{display:flex;gap:.2rem;list-style:none;position:relative}
 nav a{text-decoration:none;font-weight:500;font-size:.9rem;white-space:nowrap;color:var(--chu-phu)}
 nav a:hover{color:var(--la)}
+nav a{position:relative;display:inline-block;padding:.5rem .75rem;border-radius:99px;transition:color .25s,background .25s,transform .2s}
+nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:.2rem;height:2px;border-radius:2px;background:var(--hong);transition:left .3s,right .3s}
+nav a:hover{background:var(--vo-nhat);transform:translateY(-2px)}
+nav a:hover::after{left:.75rem;right:.75rem}
+nav a:active{transform:scale(.95)}
+nav a.dang-xem{background:var(--la);color:#fff}
+nav a.dang-xem::after{left:.75rem;right:.75rem;background:#cfe0a0}
+header{transition:box-shadow .3s,background .3s}
+header.cuon{box-shadow:0 6px 20px -12px rgba(36,48,31,.35);background:rgba(251,248,241,.97)}
+.dau .nut-chinh{animation:nhip 2.8s ease-in-out infinite}
+@keyframes nhip{0%,100%{box-shadow:0 8px 20px -8px var(--hong)}50%{box-shadow:0 8px 28px -4px var(--hong),0 0 0 6px rgba(232,103,125,.15)}}
 .dau .nut{margin-left:auto}
 nav{margin-left:auto;margin-right:1.2rem}
 nav + .nut{margin-left:0}
@@ -331,6 +342,13 @@ footer a{text-decoration:none}
 footer a:hover{color:#fff}
 .ban-quyen{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:.82rem;text-align:center}
 
+.phap-ly{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 40px;margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
+.phap-ly p{font-size:.88rem;line-height:1.7}
+.phap-ly button{background:none;border:0;color:#b8c9a6;font:inherit;font-size:.92rem;cursor:pointer;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.phap-ly button:hover{color:#fff}
+.ghi-chu-web{grid-column:1/-1;font-size:.82rem!important;color:#8fa37f}
+@media (max-width:760px){.phap-ly{grid-template-columns:1fr}}
+
 /* Nút nổi */
 .noi{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;gap:10px}
 .noi a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);text-decoration:none;font-weight:800;font-size:.8rem}
@@ -365,7 +383,9 @@ footer a:hover{color:#fff}
   nav + .nut{margin-left:auto}
   nav.mo{display:block}
   nav ul{flex-direction:column;gap:0;padding:.5rem 4%}
-  nav a{display:block;padding:.85rem 0;border-bottom:1px solid var(--vien)}
+  nav a{display:block;padding:.85rem 1rem;border-bottom:1px solid var(--vien);border-radius:10px}
+  nav a:hover{transform:translateX(4px)}
+  nav a::after{display:none}
   .menu-nut{display:block;margin-left:.8rem}
 }
 @media (max-width:760px){
@@ -407,7 +427,7 @@ footer a:hover{color:#fff}
         <li><a href="#dat-hang">Liên hệ</a></li>
       </ul>
     </nav>
-    <a href="#dat-hang" class="nut nut-chinh">Đặt bưởi</a>
+    <a href="#dat-hang" class="nut nut-chinh">Liên hệ</a>
     <button class="menu-nut" aria-label="Mở menu" onclick="document.getElementById('menu').classList.toggle('mo')"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -420,7 +440,7 @@ footer a:hover{color:#fff}
       <h1>Bưởi da xanh <em>hái tại vườn</em>, giao tận tay bạn</h1>
       <p class="dan">Trái chín cây, vỏ mỏng, múi hồng tách dễ, vị ngọt thanh. Nhà vườn tự chăm từng gốc và chỉ hái khi có đơn, để bưởi tới tay bạn còn tươi nguyên mùi tinh dầu.</p>
       <div class="hero-nut">
-        <a href="#dat-hang" class="nut nut-chinh">Đặt bưởi ngay
+        <a href="#dat-hang" class="nut nut-chinh">Nhận báo giá
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="tel:0919427448" class="nut nut-vien">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -454,7 +474,7 @@ footer a:hover{color:#fff}
   <div class="khung giua">
     <span class="nhan">Sản phẩm</span>
     <h2 class="tieu-de">Chọn loại bưởi phù hợp với bạn</h2>
-    <p class="dan">Ăn trong nhà, biếu người thân hay lấy sỉ cho cửa hàng, vườn đều có lựa chọn. Bấm "Đặt loại này" để điền nhanh vào form đặt hàng.</p>
+    <p class="dan">Ăn trong nhà, biếu người thân hay lấy sỉ cho cửa hàng, vườn đều có lựa chọn. Bấm "Hỏi giá loại này" để nhắn vườn tư vấn và báo giá.</p>
     <div class="luoi-sp" id="ds-san-pham"></div>
   </div>
 </section>
@@ -473,7 +493,7 @@ footer a:hover{color:#fff}
       <blockquote>"Trái nào mình dám để cả nhà ăn, thì mới dám gửi tới khách."</blockquote>
       <p>Chúng tôi chọn bán trực tiếp để khách được ăn bưởi đúng độ, đúng vị, với giá sát vườn. Mỗi đơn hàng đều được hái, tuyển và đóng gói bởi chính người trong nhà.</p>
       <div class="ho-so" id="ho-so"></div>
-      <a href="#dat-hang" class="nut nut-la" style="margin-top:1.6rem">Ghé vườn hoặc đặt hàng</a>
+      <a href="#dat-hang" class="nut nut-la" style="margin-top:1.6rem">Ghé vườn hoặc liên hệ</a>
     </div>
   </div>
 </section>
@@ -512,7 +532,7 @@ footer a:hover{color:#fff}
     <p class="dan">Mỗi trái bưởi đi qua 6 bước, và bạn biết rõ trái mình ăn đến từ đâu, do ai chăm.</p>
     <div class="hanh-trinh">
       <div class="ht hien"><div class="so">1</div><h3>Chăm gốc</h3><p>Người nhà tưới, bón, tỉa cành mỗi ngày tại vườn.</p></div>
-      <div class="ht hien"><div class="so">2</div><h3>Nhận đơn</h3><p>Bạn gọi, nhắn Zalo hoặc điền form. Vườn xác nhận số lượng và phí giao.</p></div>
+      <div class="ht hien"><div class="so">2</div><h3>Liên hệ</h3><p>Bạn gọi hoặc nhắn Zalo. Vườn tư vấn, báo giá và phí giao.</p></div>
       <div class="ht hien"><div class="so">3</div><h3>Hái theo đơn</h3><p>Hái trái đủ độ chín trên cây, không hái sẵn để tồn kho.</p></div>
       <div class="ht hien"><div class="so">4</div><h3>Tuyển và dán tem</h3><p>Loại trái trầy, nhẹ cân. Thùng hàng có tem mã QR của vườn.</p></div>
       <div class="ht hien"><div class="so">5</div><h3>Đóng gói, giao hàng</h3><p>Chèn lót chống va đập, gửi xe, chuyển phát hoặc nhận tại vườn.</p></div>
@@ -591,7 +611,7 @@ footer a:hover{color:#fff}
       <h2 id="doc-tieu-de"></h2>
       <div id="doc-noi-dung"></div>
       <div class="doc-cta">
-        <a href="#dat-hang" class="nut nut-chinh" data-dong>Đặt bưởi ngay</a>
+        <a href="#dat-hang" class="nut nut-chinh" data-dong>Nhận tư vấn</a>
         <a href="https://zalo.me/0919427448" target="_blank" rel="noopener" class="nut nut-vien">Nhắn Zalo hỏi vườn</a>
       </div>
     </div>
@@ -664,23 +684,19 @@ footer a:hover{color:#fff}
     </div>
 
     <form id="form-dat" class="hien" novalidate>
-      <h3>Đặt bưởi nhanh</h3>
-      <p class="dan">Điền thông tin, bấm gửi qua Zalo hoặc SMS. Nội dung đơn được soạn sẵn, bạn chỉ cần gửi.</p>
+      <h3>Nhờ vườn tư vấn</h3>
+      <p class="dan">Để lại tên và số điện thoại, bấm nhắn Zalo. Web không lưu thông tin của bạn, nội dung chỉ được soạn sẵn để bạn tự gửi cho vườn.</p>
       <div class="hang">
-        <div><label for="ten">Họ tên *</label><input id="ten" required placeholder="Nguyễn Văn A"></div>
+        <div><label for="ten">Tên của bạn *</label><input id="ten" required placeholder="Nguyễn Văn A"></div>
         <div><label for="sdt">Số điện thoại *</label><input id="sdt" type="tel" required placeholder="09xx xxx xxx"></div>
       </div>
-      <label for="dia-chi">Địa chỉ nhận hàng *</label>
-      <input id="dia-chi" required placeholder="Số nhà, đường, xã/phường, tỉnh">
-      <div class="hang">
-        <div><label for="loai">Loại bưởi</label><select id="loai"></select></div>
-        <div><label for="so-luong">Số lượng</label><input id="so-luong" type="number" min="1" value="5"></div>
-      </div>
-      <label for="ghi-chu">Ghi chú</label>
-      <textarea id="ghi-chu" placeholder="Ví dụ: cần giao trước 25 tháng Chạp, gói quà biếu..."></textarea>
+      <label for="loai">Bạn quan tâm</label>
+      <select id="loai"></select>
+      <label for="ghi-chu">Câu hỏi cho vườn</label>
+      <textarea id="ghi-chu" placeholder="Ví dụ: cho mình hỏi giá hộp quà 4 trái, gửi ra Hà Nội mất mấy ngày?"></textarea>
       <div class="gui">
-        <button type="button" class="nut nut-chinh" data-kenh="zalo">Gửi qua Zalo</button>
-        <button type="button" class="nut nut-vien" data-kenh="sms">Gửi SMS</button>
+        <button type="button" class="nut nut-chinh" data-kenh="zalo">Nhắn Zalo cho vườn</button>
+        <a href="tel:0919427448" class="nut nut-vien">Gọi 0919 427 448</a>
       </div>
       <div class="thong-bao" id="thong-bao"></div>
     </form>
@@ -701,6 +717,21 @@ footer a:hover{color:#fff}
       <h4>Liên hệ</h4>
       <ul><li><a href="tel:0919427448">0919 427 448</a></li><li><a href="https://zalo.me/0919427448" target="_blank" rel="noopener">Zalo nhà vườn</a></li><li><a href="https://maps.app.goo.gl/3ZsddBgeqLkagiJj8" target="_blank" rel="noopener">Thôn Cảnh Tịnh, xã Hòa Thịnh (xem bản đồ)</a></li><li>7:00 - 17:00 mỗi ngày</li></ul>
     </div>
+  </div>
+  <div class="khung phap-ly">
+    <div>
+      <h4>Thông tin chủ vườn</h4>
+      <p>Chủ vườn: <span id="chu-vuon"></span><br>Địa chỉ: Thôn Cảnh Tịnh, xã Hòa Thịnh, tỉnh Đắk Lắk<br>Điện thoại / Zalo: 0919 427 448</p>
+    </div>
+    <div>
+      <h4>Chính sách</h4>
+      <ul>
+        <li><button type="button" data-cs="baoMat">Chính sách bảo mật thông tin</button></li>
+        <li><button type="button" data-cs="khieuNai">Tiếp nhận và giải quyết khiếu nại</button></li>
+        <li><button type="button" data-cs="muaHang">Hướng dẫn mua hàng, đổi trả</button></li>
+      </ul>
+    </div>
+    <p class="ghi-chu-web">Website giới thiệu sản phẩm của vườn. Web không có chức năng đặt hàng, thanh toán trực tuyến; mọi giao dịch được thỏa thuận trực tiếp qua điện thoại, Zalo hoặc tại vườn.</p>
   </div>
   <div class="khung ban-quyen">© <span id="nam"></span> Vườn Bưởi Phan Công Uẩn. Bưởi sạch từ vườn nhà.</div>
 </footer>
@@ -724,6 +755,34 @@ const SHOP = {
   // Để trống thì mã QR tự dùng địa chỉ trang đang mở.
   website: "",
   linkDanhGiaGoogle: "https://www.google.com/maps/search/?api=1&query=Phan+C%C3%B4ng+U%E1%BA%A9n+H%C3%B2a+Th%E1%BB%8Bnh"
+};
+
+// CHỦ VƯỜN: tên người đứng tên bán hàng, hiện ở chân trang. Sửa cho đúng.
+const CHU_VUON = "Ông Phan Công Uẩn";
+
+// CHÍNH SÁCH: hiện khi bấm link ở chân trang. Sửa nội dung cho đúng cách vườn làm.
+const CHINH_SACH = {
+  baoMat: { tieuDe: "Chính sách bảo mật thông tin", noiDung: `
+    <h3>1. Thông tin vườn nhận được</h3>
+    <p>Website không có tài khoản, không lưu và không gửi dữ liệu về máy chủ. Form "Nhờ vườn tư vấn" chỉ soạn sẵn tin nhắn trên máy của bạn để bạn tự gửi qua Zalo. Vườn chỉ nhận được những thông tin bạn chủ động gửi qua Zalo hoặc điện thoại: tên, số điện thoại, địa chỉ nhận hàng và nội dung trao đổi.</p>
+    <h3>2. Mục đích sử dụng</h3>
+    <ul><li>Tư vấn, báo giá và liên hệ lại với bạn.</li><li>Đóng gói và giao hàng đến địa chỉ bạn cung cấp.</li><li>Hỗ trợ khi có phản ánh, khiếu nại.</li></ul>
+    <h3>3. Chia sẻ thông tin</h3>
+    <p>Vườn không bán hay cho người khác thông tin của bạn. Tên, số điện thoại và địa chỉ chỉ được cung cấp cho nhà xe hoặc đơn vị chuyển phát để giao hàng.</p>
+    <h3>4. Thời gian lưu và quyền của bạn</h3>
+    <p>Thông tin được giữ trong tin nhắn Zalo, danh bạ của vườn để tiện chăm sóc khách quen. Bạn có thể yêu cầu vườn xóa thông tin bất cứ lúc nào qua số 0919 427 448.</p>` },
+  khieuNai: { tieuDe: "Tiếp nhận và giải quyết khiếu nại", noiDung: `
+    <h3>1. Kênh tiếp nhận</h3>
+    <ul><li>Điện thoại hoặc Zalo: 0919 427 448.</li><li>Trực tiếp tại vườn: thôn Cảnh Tịnh, xã Hòa Thịnh, tỉnh Đắk Lắk, 7:00 - 17:00 mỗi ngày.</li></ul>
+    <h3>2. Cách gửi phản ánh</h3>
+    <p>Bạn nhắn cho vườn tên, số điện thoại đã mua, nội dung phản ánh và ảnh chụp trái bưởi hoặc thùng hàng (nếu có) ngay khi nhận hàng.</p>
+    <h3>3. Cách giải quyết</h3>
+    <p>Vườn kiểm tra thông tin, liên hệ lại với bạn và cùng thống nhất cách xử lý như gửi bù hàng hoặc hoàn tiền cho phần hàng bị lỗi. Trường hợp hai bên không thống nhất được, việc giải quyết thực hiện theo quy định của pháp luật.</p>` },
+  muaHang: { tieuDe: "Hướng dẫn mua hàng, đổi trả", noiDung: `
+    <h3>Cách mua</h3>
+    <ul><li>Gọi hoặc nhắn Zalo 0919 427 448, hoặc ghé mua trực tiếp tại vườn.</li><li>Vườn báo giá, phí giao và thời gian nhận hàng; hai bên thống nhất rồi vườn mới hái và gửi.</li><li>Thanh toán theo cách hai bên thỏa thuận khi chốt hàng.</li></ul>
+    <h3>Đổi trả</h3>
+    <p>Bưởi là hàng nông sản tươi. Nếu trái bị dập, hư do vận chuyển, bạn chụp ảnh và báo vườn ngay khi nhận hàng để được hỗ trợ.</p>` }
 };
 
 // TIN TỨC: thêm bài mới lên ĐẦU danh sách. noiDung viết bằng HTML đơn giản (p, h3, ul, li).
@@ -835,7 +894,7 @@ $("#ds-san-pham").innerHTML = SAN_PHAM.map((p, i) => `
       <div class="quy-cach">${p.quyCach}</div>
       <p>${p.moTa}</p>
       <div class="gia">${p.gia ? `${p.gia}<small>${p.donVi}</small>` : 'Báo giá qua Zalo'}</div>
-      <a href="#dat-hang" class="nut nut-la" data-chon="${i}">Đặt loại này</a>
+      <a href="#dat-hang" class="nut nut-la" data-chon="${i}">Hỏi giá loại này</a>
     </div>
   </article>`).join("");
 $("#loai").innerHTML = SAN_PHAM.map((p, i) => `<option value="${i}">${p.ten}</option>`).join("");
@@ -866,16 +925,18 @@ $("#ds-tin").innerHTML = TIN_TUC.map((t, i) => `
     <div class="tin-hop"><h3>${esc(t.tieuDe)}</h3><div class="tin-ngay">${lich}${esc(t.ngay)}</div></div>
   </button>`).join("");
 const doc = $("#doc");
-const moBai = i => {
-  const t = TIN_TUC[i];
-  $("#doc-anh").src = t.anh; $("#doc-anh").alt = t.tieuDe;
+const moBai = t => {
+  $("#doc-anh").style.display = t.anh ? "" : "none";
+  if (t.anh) { $("#doc-anh").src = t.anh; $("#doc-anh").alt = t.tieuDe; }
   $("#doc-tieu-de").textContent = t.tieuDe;
-  $("#doc-ngay").innerHTML = lich + esc(t.ngay);
+  $("#doc-ngay").innerHTML = t.ngay ? lich + esc(t.ngay) : "";
   $("#doc-noi-dung").innerHTML = t.noiDung;
   doc.classList.add("mo"); doc.scrollTop = 0; document.body.style.overflow = "hidden";
 };
 const dongBai = () => { doc.classList.remove("mo"); document.body.style.overflow = ""; };
-document.querySelectorAll("[data-tin]").forEach(b => b.addEventListener("click", () => moBai(b.dataset.tin)));
+document.querySelectorAll("[data-tin]").forEach(b => b.addEventListener("click", () => moBai(TIN_TUC[b.dataset.tin])));
+document.querySelectorAll("[data-cs]").forEach(b => b.addEventListener("click", () => moBai(CHINH_SACH[b.dataset.cs])));
+$("#chu-vuon").textContent = CHU_VUON;
 doc.addEventListener("click", e => { if (e.target === doc || e.target.closest(".doc-dong") || e.target.closest("[data-dong]")) dongBai(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") dongBai(); });
 if (DANH_GIA.length) {
@@ -890,26 +951,22 @@ if (DANH_GIA.length) {
 }
 $("#link-viet-dg").href = SHOP.linkDanhGiaGoogle;
 
-// Form đặt hàng
+// Form tư vấn: chỉ soạn tin nhắn để khách tự gửi qua Zalo, web không nhận đơn, không lưu dữ liệu
 const tb = $("#thong-bao");
-function soanDon() {
-  const ten = $("#ten").value.trim(), sdt = $("#sdt").value.trim(), dc = $("#dia-chi").value.trim();
-  if (!ten || !sdt || !dc) { tb.style.display = "block"; tb.textContent = "Bạn vui lòng điền họ tên, số điện thoại và địa chỉ nhận hàng."; return null; }
+function soanTin() {
+  const ten = $("#ten").value.trim(), sdt = $("#sdt").value.trim();
+  if (!ten || !sdt) { tb.style.display = "block"; tb.textContent = "Bạn vui lòng điền tên và số điện thoại để vườn liên hệ lại."; return null; }
   const sp = SAN_PHAM[$("#loai").value];
-  return `ĐẶT BƯỞI DA XANH\nHọ tên: ${ten}\nSĐT: ${sdt}\nĐịa chỉ: ${dc}\nLoại: ${sp.ten}\nSố lượng: ${$("#so-luong").value}\nGhi chú: ${$("#ghi-chu").value.trim() || "không"}`;
+  return `Chào vườn, mình cần tư vấn bưởi da xanh.\nTên: ${ten}\nSĐT: ${sdt}\nQuan tâm: ${sp.ten}\nCâu hỏi: ${$("#ghi-chu").value.trim() || "nhờ vườn báo giá giúp"}`;
 }
 document.querySelectorAll("[data-kenh]").forEach(btn => btn.addEventListener("click", async () => {
-  const don = soanDon(); if (!don) return;
-  if (btn.dataset.kenh === "sms") {
-    location.href = `sms:${SHOP.phone}?&body=${encodeURIComponent(don)}`;
-    return;
-  }
+  const tin = soanTin(); if (!tin) return;
   let daChep = false;
-  try { await navigator.clipboard.writeText(don); daChep = true; } catch (e) {}
+  try { await navigator.clipboard.writeText(tin); daChep = true; } catch (e) {}
   tb.style.display = "block";
   tb.innerHTML = daChep
-    ? "Đã chép nội dung đơn. Zalo đang mở, bạn chỉ cần <b>dán</b> vào khung chat và gửi."
-    : "Hãy chép nội dung dưới đây và gửi qua Zalo:<br><pre style='white-space:pre-wrap;margin-top:.5rem'>" + esc(don) + "</pre>";
+    ? "Đã chép sẵn tin nhắn. Zalo đang mở, bạn chỉ cần <b>dán</b> vào khung chat và gửi."
+    : "Hãy chép nội dung dưới đây và gửi qua Zalo:<br><pre style='white-space:pre-wrap;margin-top:.5rem'>" + esc(tin) + "</pre>";
   window.open(SHOP.zalo, "_blank", "noopener");
 }));
 
@@ -937,6 +994,20 @@ document.querySelectorAll("img").forEach(im => {
   im.addEventListener("error", () => anAnh(im));
   im.addEventListener("load", () => { im.style.visibility = ""; });
 });
+
+// Menu động: tô sáng mục đang xem, đổ bóng thanh menu khi cuộn
+const linkMenu = [...document.querySelectorAll("nav a[href^='#']")];
+const mucMenu = linkMenu.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const capNhatMenu = () => {
+  document.querySelector("header").classList.toggle("cuon", scrollY > 10);
+  const y = scrollY + innerHeight * 0.35;
+  let dang = null;
+  mucMenu.forEach(m => { if (m.offsetTop <= y) dang = m; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) dang = mucMenu[mucMenu.length - 1];
+  linkMenu.forEach(a => a.classList.toggle("dang-xem", !!dang && a.getAttribute("href") === "#" + dang.id));
+};
+addEventListener("scroll", capNhatMenu, { passive: true });
+capNhatMenu();
 
 // Đóng menu khi bấm link trên điện thoại
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => $("#menu").classList.remove("mo")));
