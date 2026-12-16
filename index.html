@@ -141,9 +141,15 @@ nav + .nut{margin-left:0}
 .anh-tron{position:absolute;left:0;bottom:2%;width:38%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--kem);box-shadow:var(--bong);background:var(--vo-nhat)}
 .sp-anh img{position:absolute;inset:0;transition:transform .5s}
 .sp:hover .sp-anh img{transform:scale(1.06)}
-.thu-vien{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense;gap:12px;margin-top:44px}
+.thu-vien{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
 .thu-vien figure{border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--vo-nhat)}
-.thu-vien figure.to{grid-column:span 2;grid-row:span 2}
+.thu-vien figure{aspect-ratio:4/3}
+.thu-vien figure.an{display:none}
+.thu-vien.mo-het figure.an{display:block;animation:hienAnh .5s ease both}
+@keyframes hienAnh{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.xem-them{margin-top:28px}
+.xem-them svg{transition:transform .3s}
+.xem-them.mo svg{transform:rotate(180deg)}
 .thu-vien img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .thu-vien figure:hover img{transform:scale(1.06)}
 .thu-vien figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .9rem .7rem;color:#fff;font-size:.85rem;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.6));text-align:left;pointer-events:none}
@@ -336,20 +342,26 @@ textarea{min-height:80px;resize:vertical}
 .qr-y b{display:block;color:var(--la)}
 
 /* Footer */
-footer{background:#1f3a22;color:#b8c9a6;padding:56px 0 28px;font-size:.92rem}
-.chan{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-footer h4{color:#fff;margin-bottom:.8rem}
-footer ul{list-style:none;display:grid;gap:.4rem}
-footer a{text-decoration:none}
+footer{background:#1f3a22;color:#b8c9a6;padding:60px 0 24px;font-size:.92rem}
+.chan{display:grid;grid-template-columns:1.6fr 1fr 1.3fr 1fr;gap:40px}
+.chan-thuong-hieu p{margin-top:1rem;max-width:340px;line-height:1.65}
+.chan-thuong-hieu .chu{margin-top:.6rem;color:#dbe7c8}
+footer h4{color:#fff;margin-bottom:1rem;font-size:1rem}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer a{text-decoration:none;transition:color .2s}
 footer a:hover{color:#fff}
-.ban-quyen{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:.82rem;text-align:center}
-
-.phap-ly{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 40px;margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
-.phap-ly p{font-size:.88rem;line-height:1.7}
-.phap-ly button{background:none;border:0;color:#b8c9a6;font:inherit;font-size:.92rem;cursor:pointer;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
-.phap-ly button:hover{color:#fff}
-.ghi-chu-web{grid-column:1/-1;font-size:.82rem!important;color:#8fa37f}
-@media (max-width:760px){.phap-ly{grid-template-columns:1fr}}
+.lh li{line-height:1.5}
+.cs button{background:none;border:0;color:#b8c9a6;font:inherit;cursor:pointer;padding:0;text-align:left;transition:color .2s}
+.cs button:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.qr-chan{display:flex;gap:14px;align-items:center;margin-top:1.4rem;padding:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;max-width:340px}
+.qr-chan #qr{width:84px;height:84px;flex:none;background:#fff;border-radius:10px;padding:5px}
+.qr-chan #qr svg,.qr-chan #qr img{width:100%;height:100%;display:block}
+.qr-chan b{display:block;color:#fff;font-size:.9rem}
+.qr-chan span{display:block;font-size:.82rem;line-height:1.5;margin:.15rem 0 .35rem}
+.qr-chan a{font-size:.85rem;font-weight:600;color:#cfe0a0;text-decoration:underline;text-underline-offset:3px}
+.ban-quyen{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:20px;font-size:.8rem;text-align:center;color:#8fa37f;display:grid;gap:.35rem}
+@media (max-width:980px){.chan{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.chan{grid-template-columns:1fr;gap:28px}}
 
 /* Nút nổi */
 .noi{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;gap:10px}
@@ -368,7 +380,7 @@ footer a:hover{color:#fff}
 @media (max-width:980px){
   .luoi-5{grid-template-columns:repeat(2,minmax(0,1fr))}
   .luoi-tin{grid-template-columns:repeat(2,1fr)}
-  .thu-vien{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .thu-vien{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .hanh-trinh{grid-template-columns:repeat(3,1fr);row-gap:32px}.hanh-trinh::before{display:none}
   .luoi-ht{grid-template-columns:repeat(2,1fr)}
   .qr-luoi{grid-template-columns:1fr;justify-items:center}.qr-y{grid-template-columns:1fr}
@@ -376,7 +388,6 @@ footer a:hover{color:#fff}
   .luoi-4,.luoi-sp,.buoc-luoi{grid-template-columns:repeat(2,1fr)}
   .cam-nang,.luoi-dg{grid-template-columns:1fr}
   .dai-luoi{grid-template-columns:repeat(2,1fr)}
-  .chan{grid-template-columns:1fr}
   .minh-hoa{max-width:380px}
 }
 @media (max-width:1180px){
@@ -522,6 +533,7 @@ footer a:hover{color:#fff}
       <figure><img data-hang="ANH_LOAI1" alt="Bưởi da xanh kèm cành lá" loading="lazy"><figcaption>Bưởi hái kèm cành lá</figcaption></figure>
       <figure><img data-hang="ANH_SI" alt="Thùng bưởi đóng sẵn chờ giao" loading="lazy"><figcaption>Thùng bưởi chờ giao</figcaption></figure>
     </div>
+    <button type="button" class="nut nut-vien xem-them" id="xem-them">Xem thêm ảnh <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
 </section>
 <div class="phong" id="phong"><button aria-label="Đóng">×</button><img alt=""></div>
@@ -539,24 +551,6 @@ footer a:hover{color:#fff}
       <div class="ht hien"><div class="so">4</div><h3>Tuyển và dán tem</h3><p>Loại trái trầy, nhẹ cân. Thùng hàng có tem mã QR của vườn.</p></div>
       <div class="ht hien"><div class="so">5</div><h3>Đóng gói, giao hàng</h3><p>Chèn lót chống va đập, gửi xe, chuyển phát hoặc nhận tại vườn.</p></div>
       <div class="ht hien"><div class="so">6</div><h3>Thưởng thức</h3><p>Quét mã trên tem để đặt lại hoặc để lại đánh giá cho vườn.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- NGUỒN GỐC QR -->
-<section id="nguon-goc">
-  <div class="khung qr-luoi">
-    <div class="qr-the hien"><div id="qr">Mã QR hiện khi web đã chạy</div><small>Quét để mở trang của vườn</small>
-      <a id="tai-qr" class="nut nut-la" style="margin-top:.9rem;padding:.6rem 1rem;font-size:.88rem" download="ma-qr-vuon-buoi.gif">Tải mã QR để in tem</a></div>
-    <div class="hien">
-      <span class="nhan">Minh bạch nguồn gốc</span>
-      <h2 class="tieu-de">Một mã QR, biết ngay trái bưởi từ đâu</h2>
-      <p class="dan">Mã QR này dẫn về chính trang web của vườn. In lên tem dán thùng, hộp quà hoặc danh thiếp, khách quét là thấy thông tin vườn, đặt lại hàng và để lại đánh giá.</p>
-      <div class="qr-y">
-        <div><b>Rõ gốc</b>Địa chỉ vườn, người chăm, giờ mở cửa</div>
-        <div><b>Đặt lại nhanh</b>Gọi, nhắn Zalo ngay trên điện thoại</div>
-        <div><b>Gom đánh giá</b>Khách ăn xong viết cảm nhận trên Google</div>
-      </div>
     </div>
   </div>
 </section>
@@ -707,35 +701,48 @@ footer a:hover{color:#fff}
 
 <footer>
   <div class="khung chan">
-    <div>
+    <div class="chan-thuong-hieu">
       <a href="#" class="logo" style="color:#fff"><img class="logo-dot" src="https://lh3.googleusercontent.com/grass-cs/AL4_8WgDB-OYpGFJdZ3MoenwkffHCv-IYBzmcSA_tTFrNhwLsqVFjgIZ4_LxwVTOqRLmxCzKde2KJnlhYedhTahb65rE-3UA2eIgDfzDcvCqhTzQsGYcwHg-geI29E69sxF1BC08HpTrDQ=w120-h120-n-no-v1" alt=""><span>Vườn Bưởi Phan Công Uẩn<small style="color:#b8c9a6">BƯỞI DA XANH HÒA THỊNH</small></span></a>
-      <p style="margin-top:1rem;max-width:360px">Bưởi da xanh từ vườn gia đình, hái theo đơn, tuyển từng trái và giao tận tay người thưởng thức.</p>
+      <p>Bưởi da xanh từ vườn gia đình, hái theo đơn, tuyển từng trái và giao tận tay người thưởng thức.</p>
+      <p class="chu">Chủ vườn: <span id="chu-vuon"></span></p>
+      <div class="qr-chan" id="ma-qr">
+        <div id="qr" aria-label="Mã QR mở trang web của vườn"></div>
+        <div><b>Quét để mở web</b><span>In dán thùng, hộp quà để khách mua lại.</span><a id="tai-qr" download="ma-qr-vuon-buoi.gif">Tải mã QR</a></div>
+      </div>
     </div>
     <div>
       <h4>Khám phá</h4>
-      <ul><li><a href="#san-pham">Sản phẩm</a></li><li><a href="#cau-chuyen">Về vườn</a></li><li><a href="#tin-tuc">Tin tức</a></li><li><a href="#hop-tac">Hợp tác phân phối</a></li><li><a href="#nguon-goc">Mã QR nguồn gốc</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li></ul>
+      <ul>
+        <li><a href="#san-pham">Sản phẩm</a></li>
+        <li><a href="#cau-chuyen">Về vườn</a></li>
+        <li><a href="#thu-vien">Ảnh vườn</a></li>
+        <li><a href="#tin-tuc">Tin tức</a></li>
+        <li><a href="#hop-tac">Hợp tác phân phối</a></li>
+        <li><a href="#hoi-dap">Hỏi đáp</a></li>
+      </ul>
     </div>
     <div>
       <h4>Liên hệ</h4>
-      <ul><li><a href="tel:0919427448">0919 427 448</a></li><li><a href="https://zalo.me/0919427448" target="_blank" rel="noopener">Zalo nhà vườn</a></li><li><a href="https://maps.app.goo.gl/3ZsddBgeqLkagiJj8" target="_blank" rel="noopener">Thôn Cảnh Tịnh, xã Hòa Thịnh (xem bản đồ)</a></li><li>7:00 - 17:00 mỗi ngày</li></ul>
-    </div>
-  </div>
-  <div class="khung phap-ly">
-    <div>
-      <h4>Thông tin chủ vườn</h4>
-      <p>Chủ vườn: <span id="chu-vuon"></span><br>Địa chỉ: Thôn Cảnh Tịnh, xã Hòa Thịnh, tỉnh Đắk Lắk<br>Điện thoại / Zalo: 0919 427 448</p>
+      <ul class="lh">
+        <li><a href="tel:0919427448">0919 427 448</a></li>
+        <li><a href="https://zalo.me/0919427448" target="_blank" rel="noopener">Nhắn Zalo nhà vườn</a></li>
+        <li><a href="https://maps.app.goo.gl/3ZsddBgeqLkagiJj8" target="_blank" rel="noopener">Thôn Cảnh Tịnh, xã Hòa Thịnh, tỉnh Đắk Lắk</a></li>
+        <li>Mở cửa 7:00 - 17:00 mỗi ngày</li>
+      </ul>
     </div>
     <div>
       <h4>Chính sách</h4>
-      <ul>
-        <li><button type="button" data-cs="baoMat">Chính sách bảo mật thông tin</button></li>
-        <li><button type="button" data-cs="khieuNai">Tiếp nhận và giải quyết khiếu nại</button></li>
-        <li><button type="button" data-cs="muaHang">Hướng dẫn mua hàng, đổi trả</button></li>
+      <ul class="cs">
+        <li><button type="button" data-cs="baoMat">Bảo mật thông tin</button></li>
+        <li><button type="button" data-cs="khieuNai">Giải quyết khiếu nại</button></li>
+        <li><button type="button" data-cs="muaHang">Mua hàng, đổi trả</button></li>
       </ul>
     </div>
-    <p class="ghi-chu-web">Website giới thiệu sản phẩm của vườn. Web không có chức năng đặt hàng, thanh toán trực tuyến; mọi giao dịch được thỏa thuận trực tiếp qua điện thoại, Zalo hoặc tại vườn.</p>
   </div>
-  <div class="khung ban-quyen">© <span id="nam"></span> Vườn Bưởi Phan Công Uẩn. Bưởi sạch từ vườn nhà.</div>
+  <div class="khung ban-quyen">
+    <p>Website giới thiệu sản phẩm của vườn, không có chức năng đặt hàng hay thanh toán trực tuyến. Mọi giao dịch được thỏa thuận qua điện thoại, Zalo hoặc tại vườn.</p>
+    <p>© <span id="nam"></span> Vườn Bưởi Phan Công Uẩn. Bưởi sạch từ vườn nhà.</p>
+  </div>
 </footer>
 
 <div class="noi">
@@ -980,6 +987,25 @@ document.querySelectorAll(".hien").forEach(el => io ? io.observe(el) : el.classL
 
 // Ảnh thư viện dùng chung với thẻ sản phẩm
 document.querySelectorAll("[data-hang]").forEach(im => { im.src = { ANH_LOAI1, ANH_SI }[im.dataset.hang]; });
+
+// Thư viện: xếp ảnh đẹp nhất lên đầu, chỉ hiện 6 ảnh, còn lại bấm "Xem thêm ảnh"
+{
+  const SO_ANH_DAU = 6;
+  const THU_TU = ["Vườn bưởi sai trái", "Vỏ xanh căng bóng", "Trái trĩu quanh gốc", "Mùa hoa bưởi", "Bưởi hái kèm cành lá", "Chùm bưởi trên cành"];
+  const luoi = $(".thu-vien");
+  const hinh = [...luoi.querySelectorAll("figure")];
+  const diem = f => { const i = THU_TU.indexOf(f.querySelector("figcaption").textContent.trim()); return i < 0 ? 99 : i; };
+  hinh.sort((a, b) => diem(a) - diem(b)).forEach((f, i) => { f.classList.remove("to"); f.classList.toggle("an", i >= SO_ANH_DAU); luoi.appendChild(f); });
+  const nut = $("#xem-them"), con = hinh.length - SO_ANH_DAU;
+  const chu = () => { nut.firstChild.textContent = luoi.classList.contains("mo-het") ? "Thu gọn " : `Xem thêm ${con} ảnh `; };
+  if (con <= 0) nut.remove(); else {
+    chu();
+    nut.addEventListener("click", () => {
+      const mo = luoi.classList.toggle("mo-het"); nut.classList.toggle("mo", mo); chu();
+      if (!mo) $("#thu-vien").scrollIntoView();
+    });
+  }
+}
 
 // Xem ảnh lớn
 const phong = $("#phong");
