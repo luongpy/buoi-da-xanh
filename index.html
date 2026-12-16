@@ -316,6 +316,12 @@ textarea{min-height:80px;resize:vertical}
 .gui .nut{flex:1;justify-content:center;min-width:150px}
 .thong-bao{display:none;margin-top:1rem;background:var(--vo-nhat);border-radius:10px;padding:.9rem 1rem;font-size:.9rem;color:var(--la)}
 
+/* Điểm nổi bật trong câu chuyện vườn */
+.diem-vuon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:1.4rem}
+.diem-vuon div{background:#fff;border:1px solid var(--vien);border-left:3px solid var(--vo);border-radius:12px;padding:.9rem 1rem}
+.diem-vuon b{display:block;color:var(--la);margin-bottom:.25rem}
+.diem-vuon span{font-size:.9rem;color:var(--chu-phu);line-height:1.6}
+@media (max-width:520px){.diem-vuon{grid-template-columns:1fr}}
 /* Hồ sơ vườn */
 .ho-so{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:1.4rem}
 .ho-so div{background:#fff;border:1px solid var(--vien);border-radius:12px;padding:.8rem 1rem}
@@ -522,11 +528,15 @@ footer a:hover{color:#fff}
     </div>
     <div class="hien">
       <span class="nhan">Câu chuyện vườn</span>
-      <h2 class="tieu-de">Một khu vườn gia đình, một cách làm thật thà</h2>
-      <p>Vườn bưởi của gia đình ông Phan Công Uẩn nằm ở thôn Cảnh Tịnh, xã Hòa Thịnh. Ở đây không có nhà máy hay kho lạnh, chỉ có những gốc bưởi được người nhà chăm mỗi ngày bằng kinh nghiệm làm vườn lâu năm.</p>
+      <h2 class="tieu-de">Từ khu vườn đến bàn ăn, nông sản thật, giá trị thật</h2>
+      <p>Tọa lạc tại thôn Cảnh Tịnh, xã Hòa Thịnh, vườn bưởi da xanh của gia đình ông Phan Công Uẩn được canh tác theo định hướng nông sản sạch và an toàn. Nhà vườn không chạy theo quy mô công nghiệp hay bảo quản qua kho lạnh, mà tập trung chăm gốc bằng phân hữu cơ, chế phẩm vi sinh và bao trái từ khi quả còn nhỏ để hạn chế sâu bệnh, ruồi vàng châm chích.</p>
       <blockquote>"Trái nào mình dám để cả nhà ăn, thì mới dám gửi tới khách."</blockquote>
-      <p>Chúng tôi chọn bán trực tiếp để khách được ăn bưởi đúng độ, đúng vị, với giá sát vườn. Mỗi đơn hàng đều được hái, tuyển và đóng gói bởi chính người trong nhà.</p>
-      <div class="ho-so" id="ho-so"></div>
+      <div class="diem-vuon">
+        <div><b>Chín cây, mọng nước</b><span>Vỏ xanh căng láng, túi tinh dầu nở to, cùi mỏng, tép hồng mọng nước, ngọt thanh tự nhiên, múi róc dễ tách.</span></div>
+        <div><b>Tuyển chọn kỹ từng trái</b><span>Kiểm tra cuống tươi dính chặt, rốn lõm, vỏ mỏng, cầm đằm tay, gõ nghe đanh giòn, để hạn chế tối đa trái khô sộp, xơ cứng.</span></div>
+        <div><b>Món ăn lành cho cả nhà</b><span>Bưởi giàu vitamin C và chất xơ, ít năng lượng, hợp làm món tráng miệng hằng ngày cho mọi lứa tuổi.</span></div>
+        <div><b>Từ vườn đến tay, không qua trung gian</b><span>Bán trực tiếp, không qua thương lái nên giá sát tận gốc. Phù hợp dùng trong gia đình hoặc làm hộp quà biếu Tết.</span></div>
+      </div>
       <a href="#dat-hang" class="nut nut-la" style="margin-top:1.6rem">Ghé vườn hoặc liên hệ</a>
     </div>
   </div>
@@ -848,6 +858,7 @@ const TIN_TUC = [
 const HO_SO_VUON = [
   ["Giống bưởi", "Bưởi da xanh"],
   ["Vị trí", "Thôn Cảnh Tịnh, xã Hòa Thịnh"],
+  ["Cách bán", "Trực tiếp từ vườn, không qua thương lái"],
   ["Diện tích / số gốc", ""],   // ví dụ "1,5 ha, khoảng 400 gốc"
   ["Năm trồng", ""],            // ví dụ "Từ năm 2012"
   ["Mùa thu hoạch rộ", ""],     // ví dụ "Tháng 8 đến Tết"
@@ -900,7 +911,7 @@ document.querySelectorAll("[data-chon]").forEach(a =>
   a.addEventListener("click", () => { $("#loai").value = a.dataset.chon; }));
 
 // Hồ sơ vườn
-$("#ho-so").innerHTML = HO_SO_VUON.filter(r => r[1]).map(r => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join("");
+
 
 // Mã QR nguồn gốc
 (function () {
