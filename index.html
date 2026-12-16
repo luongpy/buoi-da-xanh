@@ -931,10 +931,11 @@ phong.addEventListener("click", () => phong.classList.remove("mo"));
 document.addEventListener("keydown", e => { if (e.key === "Escape") phong.classList.remove("mo"); });
 
 // Ảnh không tải được thì ẩn gọn, không hiện biểu tượng ảnh vỡ
-const anAnh = im => { im.style.visibility = "hidden"; };
+const anAnh = im => { if (im.getAttribute("src")) im.style.visibility = "hidden"; };
 document.querySelectorAll("img").forEach(im => {
-  if (im.complete && !im.naturalWidth) anAnh(im);
+  if (im.getAttribute("src") && im.complete && !im.naturalWidth) anAnh(im);
   im.addEventListener("error", () => anAnh(im));
+  im.addEventListener("load", () => { im.style.visibility = ""; });
 });
 
 // Đóng menu khi bấm link trên điện thoại
