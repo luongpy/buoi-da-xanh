@@ -270,6 +270,7 @@ nav + .nut{margin-left:0}
 
 /* Đánh giá */
 #danh-gia{background:var(--la);color:#fff}
+#danh-gia[hidden]{display:none}
 #danh-gia .nhan{background:rgba(255,255,255,.12);color:#dbe9c4}
 #danh-gia .dan{color:#cfe0b8}
 .luoi-dg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
@@ -580,7 +581,7 @@ footer a:hover{color:#fff}
 </section>
 
 <!-- HỢP TÁC -->
-<section id="hop-tac" style="background:#fff">
+<section id="hop-tac" style="background:var(--cat)">
   <div class="khung giua">
     <span class="nhan">Hợp tác phân phối</span>
     <h2 class="tieu-de">Lấy bưởi tận vườn cho việc kinh doanh của bạn</h2>
@@ -933,7 +934,8 @@ if (DANH_GIA.length) {
       <div class="ai"><i>${esc(d.ten.trim().split(" ").pop()[0])}</i><div><b>${esc(d.ten)}</b><small>${esc(d.noi || "")}${d.nguon ? " · qua " + esc(d.nguon) : ""}</small></div></div>
     </div>`).join("");
 } else {
-  $("#dg-trong").hidden = false;
+  // Chưa có đánh giá thật: ẩn cả mục, khi thêm bài vào DANH_GIA mục sẽ tự hiện lại
+  $("#danh-gia").hidden = true;
 }
 $("#link-viet-dg").href = SHOP.linkDanhGiaGoogle;
 
