@@ -63,7 +63,8 @@ a{color:#2F5D34}a:hover{color:#173D22}
 .ring{animation:ring 2.4s infinite}@keyframes ring{50%{box-shadow:0 0 0 12px rgba(201,63,88,0)}0%,100%{box-shadow:0 0 0 0 rgba(201,63,88,.55)}}
 @media (prefers-reduced-motion:reduce){.ring{animation:none}}
 .menu-btn{display:none}
-@media (max-width:760px){.nav{display:none!important}.hero-pic{min-height:340px!important}.menu-btn{display:grid!important}.hide-sm{display:none!important}.g2{grid-template-columns:minmax(0,1fr)!important}.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:150px!important}.lh{padding-bottom:120px!important}footer{padding-bottom:110px!important}}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}.steps>div:nth-child(3n) .step-line{display:none}}
+@media (max-width:760px){.nav{display:none!important}.hero-pic{min-height:340px!important}.menu-btn{display:grid!important}.hide-sm{display:none!important}.g2{grid-template-columns:minmax(0,1fr)!important}.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:150px!important}.lh{padding-bottom:120px!important}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.steps .step-line{display:block!important}.steps>div:nth-child(2n) .step-line{display:none!important}footer{padding-bottom:110px!important}}
 </style>
 </head>
 <body>
@@ -320,44 +321,68 @@ a{color:#2F5D34}a:hover{color:#173D22}
 <div style="text-align:center;max-width:640px;margin:0 auto 48px">
 <span style="color:#B9D48A;font-weight:700;font-size:14px">Hành trình trái bưởi</span>
 <h2 style="margin:8px 0 10px;font-size:clamp(30px,3.4vw,44px);line-height:1.1;font-weight:800">Từ gốc bưởi tới bàn ăn nhà bạn</h2>
-<p style="margin:0;color:#CFE0B8">Mỗi trái bưởi đi qua 6 bước, bạn biết rõ trái mình ăn đến từ đâu, do ai chăm.</p>
+<p style="margin:0;color:#CFE0B8">Mỗi trái bưởi đi qua 6 bước, và bạn biết rõ trái mình ăn đến từ đâu, do ai chăm.</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px">
+<div class="steps" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px">
 
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#2F5D34"><img loading="lazy" decoding="async" src="images/trai-triu-quanh-goc.jpg" alt="Chăm gốc" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#173D22;font-weight:800;display:grid;place-items:center;font-size:15px">1</span></div>
-<b style="font-size:17px">Chăm gốc</b>
-<span style="font-size:14px;color:#CFE0B8;line-height:1.55">Người nhà tưới, bón, tỉa cành mỗi ngày.</span>
+<div style="display:flex;align-items:center;justify-content:center;position:relative;height:64px">
+<span class="step-line" style="position:absolute;left:50%;right:calc(-50% - 18px);top:50%;border-top:2px dashed #8BB04A"></span>
+<span style="position:relative;width:60px;height:60px;border-radius:50%;border:2px solid #B9D48A;background:#173D22;color:#E7F0D6;display:grid;place-items:center;font-family:Lora,serif;font-size:24px;font-weight:600;box-shadow:0 0 0 6px #173D22">1</span>
 </div>
-
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#2F5D34"><img loading="lazy" decoding="async" src="images/vuon-ven-duong.jpg" alt="Liên hệ" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#173D22;font-weight:800;display:grid;place-items:center;font-size:15px">2</span></div>
-<b style="font-size:17px">Liên hệ</b>
-<span style="font-size:14px;color:#CFE0B8;line-height:1.55">Gọi hoặc nhắn Zalo, vườn báo giá và phí giao.</span>
+<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="images/hang-cay.jpg" alt="Chăm gốc" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<b style="font-size:17px;text-align:center">Chăm gốc</b>
+<span style="font-size:14px;color:#CFE0B8;line-height:1.55;text-align:center">Người nhà tưới, bón, tỉa cành mỗi ngày tại vườn.</span>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#2F5D34"><img loading="lazy" decoding="async" src="images/trai-tren-canh.jpg" alt="Hái theo đơn" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#173D22;font-weight:800;display:grid;place-items:center;font-size:15px">3</span></div>
-<b style="font-size:17px">Hái theo đơn</b>
-<span style="font-size:14px;color:#CFE0B8;line-height:1.55">Hái trái đủ độ chín trên cây, không hái sẵn.</span>
+<div style="display:flex;align-items:center;justify-content:center;position:relative;height:64px">
+<span class="step-line" style="position:absolute;left:50%;right:calc(-50% - 18px);top:50%;border-top:2px dashed #8BB04A"></span>
+<span style="position:relative;width:60px;height:60px;border-radius:50%;border:2px solid #B9D48A;background:#173D22;color:#E7F0D6;display:grid;place-items:center;font-family:Lora,serif;font-size:24px;font-weight:600;box-shadow:0 0 0 6px #173D22">2</span>
+</div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="images/form-tu-van.jpg" alt="Liên hệ" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<b style="font-size:17px;text-align:center">Liên hệ</b>
+<span style="font-size:14px;color:#CFE0B8;line-height:1.55;text-align:center">Gọi, nhắn Zalo hoặc điền form "Nhờ vườn tư vấn". Vườn báo giá và phí giao.</span>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#2F5D34"><img loading="lazy" decoding="async" src="images/buoi-kem-canh-la.jpg" alt="Tuyển từng trái" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#173D22;font-weight:800;display:grid;place-items:center;font-size:15px">4</span></div>
-<b style="font-size:17px">Tuyển từng trái</b>
-<span style="font-size:14px;color:#CFE0B8;line-height:1.55">Chỉ gửi đi những trái đạt chuẩn.</span>
+<div style="display:flex;align-items:center;justify-content:center;position:relative;height:64px">
+<span class="step-line" style="position:absolute;left:50%;right:calc(-50% - 18px);top:50%;border-top:2px dashed #8BB04A"></span>
+<span style="position:relative;width:60px;height:60px;border-radius:50%;border:2px solid #C93F58;background:#C93F58;color:#fff;display:grid;place-items:center;font-family:Lora,serif;font-size:24px;font-weight:600;box-shadow:0 0 0 6px #173D22">3</span>
+</div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="images/tay-cam-buoi-tren-cay.jpg" alt="Hái theo đơn" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<b style="font-size:17px;text-align:center">Hái theo đơn</b>
+<span style="font-size:14px;color:#CFE0B8;line-height:1.55;text-align:center">Hái trái đủ độ chín trên cây, không hái sẵn để tồn kho.</span>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#2F5D34"><img loading="lazy" decoding="async" src="images/thung-buoi-cho-giao.jpg" alt="Đóng gói, giao" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#173D22;font-weight:800;display:grid;place-items:center;font-size:15px">5</span></div>
-<b style="font-size:17px">Đóng gói, giao</b>
-<span style="font-size:14px;color:#CFE0B8;line-height:1.55">Chèn lót chống va đập, gửi xe hoặc nhận tại vườn.</span>
+<div style="display:flex;align-items:center;justify-content:center;position:relative;height:64px">
+<span class="step-line" style="position:absolute;left:50%;right:calc(-50% - 18px);top:50%;border-top:2px dashed #8BB04A"></span>
+<span style="position:relative;width:60px;height:60px;border-radius:50%;border:2px solid #B9D48A;background:#173D22;color:#E7F0D6;display:grid;place-items:center;font-family:Lora,serif;font-size:24px;font-weight:600;box-shadow:0 0 0 6px #173D22">4</span>
+</div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="images/buoi-kem-canh-la.jpg" alt="Tuyển từng trái" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<b style="font-size:17px;text-align:center">Tuyển từng trái</b>
+<span style="font-size:14px;color:#CFE0B8;line-height:1.55;text-align:center">Loại trái trầy, nhẹ cân. Chỉ gửi đi những trái đạt chuẩn.</span>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#2F5D34"><img loading="lazy" decoding="async" src="images/tay-cam-buoi-hai.jpg" alt="Thưởng thức" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#173D22;font-weight:800;display:grid;place-items:center;font-size:15px">6</span></div>
-<b style="font-size:17px">Thưởng thức</b>
-<span style="font-size:14px;color:#CFE0B8;line-height:1.55">Nhắn Zalo để đặt lại hoặc chia sẻ cảm nhận.</span>
+<div style="display:flex;align-items:center;justify-content:center;position:relative;height:64px">
+<span class="step-line" style="position:absolute;left:50%;right:calc(-50% - 18px);top:50%;border-top:2px dashed #8BB04A"></span>
+<span style="position:relative;width:60px;height:60px;border-radius:50%;border:2px solid #B9D48A;background:#173D22;color:#E7F0D6;display:grid;place-items:center;font-family:Lora,serif;font-size:24px;font-weight:600;box-shadow:0 0 0 6px #173D22">5</span>
+</div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="images/thung-buoi-cho-giao.jpg" alt="Đóng gói, giao hàng" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<b style="font-size:17px;text-align:center">Đóng gói, giao hàng</b>
+<span style="font-size:14px;color:#CFE0B8;line-height:1.55;text-align:center">Chèn lót chống va đập, gửi xe, chuyển phát hoặc nhận tại vườn.</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;justify-content:center;position:relative;height:64px">
+
+<span style="position:relative;width:60px;height:60px;border-radius:50%;border:2px solid #C93F58;background:#C93F58;color:#fff;display:grid;place-items:center;font-family:Lora,serif;font-size:24px;font-weight:600;box-shadow:0 0 0 6px #173D22">6</span>
+</div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="images/buoi-bo-doi.jpg" alt="Thưởng thức" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<b style="font-size:17px;text-align:center">Thưởng thức</b>
+<span style="font-size:14px;color:#CFE0B8;line-height:1.55;text-align:center">Nhắn Zalo cho vườn để đặt lại hoặc chia sẻ cảm nhận.</span>
 </div>
 
 </div>
