@@ -11,6 +11,15 @@
 <meta property="og:description" content="Hái tại vườn, chọn từng trái, giao tận tay. Gọi/Zalo 0919 427 448.">
 <meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8WgV6ikSYbcbBByUSoSuqa9QAHVfsu38ohN4vBMIWpMyB6UHK5utqAq-zF1XgT8Y2VwbB8Uq1Ldhfg-qEUaQnBUMKzrjCUmWB4tYqpIJZ5qIbs6U-p6BZqnuCQ_d5w4s-opzezix=w1200-h1200-n-no-v1">
 <meta name="theme-color" content="#2f5d34">
+<link rel="canonical" href="https://luongpy.github.io/buoi-da-xanh/">
+<meta property="og:url" content="https://luongpy.github.io/buoi-da-xanh/">
+<meta property="og:locale" content="vi_VN">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MV4XHZCBJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MV4XHZCBJ1');</script>
+<!-- GOOGLE SEARCH CONSOLE: dán thẻ meta xác minh Google cấp vào ngay dòng dưới đây -->
+
 <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgDB-OYpGFJdZ3MoenwkffHCv-IYBzmcSA_tTFrNhwLsqVFjgIZ4_LxwVTOqRLmxCzKde2KJnlhYedhTahb65rE-3UA2eIgDfzDcvCqhTzQsGYcwHg-geI29E69sxF1BC08HpTrDQ=w64-h64-n-no-v1">
 <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgDB-OYpGFJdZ3MoenwkffHCv-IYBzmcSA_tTFrNhwLsqVFjgIZ4_LxwVTOqRLmxCzKde2KJnlhYedhTahb65rE-3UA2eIgDfzDcvCqhTzQsGYcwHg-geI29E69sxF1BC08HpTrDQ=w180-h180-n-no-v1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/400.css">
@@ -26,6 +35,7 @@
   "name": "Vườn Bưởi Da Xanh Phan Công Uẩn",
   "description": "Vườn bưởi da xanh gia đình, hái tại vườn và giao tận nơi.",
   "telephone": "+84919427448",
+  "url": "https://luongpy.github.io/buoi-da-xanh/",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Thôn Cảnh Tịnh",
@@ -758,6 +768,9 @@ const CHINH_SACH = {
     <p>Bưởi là hàng nông sản tươi. Nếu trái bị dập, hư do vận chuyển, bạn chụp ảnh và báo vườn ngay khi nhận hàng để được hỗ trợ.</p>` }
 };
 
+// ĐO LƯỢT TRUY CẬP: dán Mã đo lường Google Analytics (dạng G-XXXXXXXXXX) vào đây. Để trống thì không đo.
+const MA_ANALYTICS = "G-MV4XHZCBJ1";
+
 // TIN TỨC: thêm bài mới lên ĐẦU danh sách. noiDung viết bằng HTML đơn giản (p, h3, ul, li).
 const TIN_TUC = [
   {
@@ -1000,6 +1013,26 @@ const capNhatMenu = () => {
 };
 addEventListener("scroll", capNhatMenu, { passive: true });
 capNhatMenu();
+
+// Google Analytics: đếm lượt xem và các lần khách bấm Zalo, gọi điện, hỏi giá, đọc bài
+const ghiSuKien = (ten, thongTin) => { if (window.gtag) gtag("event", ten, thongTin || {}); };
+if (MA_ANALYTICS && !window.gtag) {
+  const sc = document.createElement("script");
+  sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + MA_ANALYTICS;
+  document.head.appendChild(sc);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", MA_ANALYTICS);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a, button"); if (!a) return;
+  const href = a.getAttribute("href") || "";
+  if (href.includes("zalo.me") || a.dataset.kenh === "zalo") ghiSuKien("bam_zalo", { vi_tri: a.className || "link" });
+  else if (href.startsWith("tel:")) ghiSuKien("bam_goi_dien", { vi_tri: a.className || "link" });
+  else if (a.dataset.chon !== undefined) ghiSuKien("hoi_gia", { san_pham: SAN_PHAM[a.dataset.chon].ten });
+  else if (a.dataset.tin !== undefined) ghiSuKien("doc_bai", { bai: TIN_TUC[a.dataset.tin].tieuDe });
+  else if (href.includes("maps.app.goo.gl")) ghiSuKien("xem_ban_do");
+});
 
 // Đóng menu khi bấm link trên điện thoại
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => $("#menu").classList.remove("mo")));
