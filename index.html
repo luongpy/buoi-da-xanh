@@ -63,6 +63,11 @@ a{color:#2F5D34}a:hover{color:#173D22}
 .ring{animation:ring 2.4s infinite}@keyframes ring{50%{box-shadow:0 0 0 12px rgba(201,63,88,0)}0%,100%{box-shadow:0 0 0 0 rgba(201,63,88,.55)}}
 @media (prefers-reduced-motion:reduce){.ring{animation:none}}
 h1,h2,h3{text-wrap:balance}
+@media (max-width:1100px){.nav{display:none!important}.menu-btn{display:grid!important}}
+@media (min-width:2200px){.page{zoom:1.3}}
+@media (min-width:3200px){.page{zoom:1.7}}
+.hero{background:#F3F6E8;box-shadow:0 0 0 100vmax #F3F6E8;clip-path:inset(0 -100vmax)}
+@media (min-width:1500px){[style*="max-width:1200px"]{max-width:1360px!important}[style*="max-width:1100px"]{max-width:1240px!important}.hero{padding-top:72px!important;padding-bottom:56px!important}.hero-pic{min-height:500px!important}}
 .menu-btn{display:none}
 @media (max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}.steps>div:nth-child(3n) .step-line{display:none}}
 .sm-only{display:none}
@@ -89,6 +94,7 @@ h1,h2,h3{text-wrap:balance}
 .fab{right:12px!important;bottom:16px!important;gap:10px!important}.fab a{width:50px!important;height:50px!important}.fab a:first-child{width:40px!important;height:40px!important}
 footer{padding-bottom:96px!important}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.steps .step-line{display:block!important}.steps>div>div:first-child{height:52px!important}.steps>div>div:first-child>span:last-child{width:46px!important;height:46px!important;font-size:19px!important}.steps>div:nth-child(2n) .step-line{display:none!important}}
+@media (max-width:380px){.hero-cta{flex-wrap:wrap!important}.hero-cta a{flex:1 1 100%!important}.topbar{font-size:12.5px!important}}
 </style>
 </head>
 <body>
@@ -132,7 +138,7 @@ footer{padding-bottom:96px!important}
 
 <!-- Hero: banner chạy 4 slide -->
 <section id="hero" class="hero" style="max-width:1200px;margin:0 auto;padding:56px 24px 40px;position:relative">
-<div style="display:grid">
+<div style="display:grid;grid-template-columns:minmax(0,1fr)">
 
 <div class="slide hero-row" aria-hidden="false" style="grid-area:1/1;display:flex;flex-wrap:wrap;gap:48px;align-items:center;opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .7s ease,visibility .7s">
 <div class="hero-text" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px">
@@ -808,7 +814,7 @@ footer{padding-bottom:96px!important}
   function setMenu(o){if(!mnav)return;mnav.hidden=!o;mbtn.setAttribute('aria-expanded',o?'true':'false');mbtn.setAttribute('aria-label',o?'Đóng menu':'Mở menu')}
   if(mbtn) mbtn.addEventListener('click',function(){setMenu(mnav.hidden)});
   $$('[data-act="menu-close"]').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
-  window.addEventListener('resize',function(){if(window.innerWidth>760)setMenu(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>1100)setMenu(false)});
 
   // Hỏi đáp
   $$('.faq-q').forEach(function(q){q.addEventListener('click',function(){
@@ -829,14 +835,43 @@ footer{padding-bottom:96px!important}
   var pick=$('#f-pick');
   $$('[data-pick]').forEach(function(a){a.addEventListener('click',function(){if(pick)pick.value=a.getAttribute('data-pick')})});
 
-  // Soạn tin Zalo
-  var send=$('#send-zalo'), note=$('#f-note');
+  // Soạn tin gửi vườn: Zalo không cho web điền sẵn nội dung, nên chép tin rồi hướng dẫn dán
+  var send=$('#send-zalo'), note=$('#f-note'), ZALO='https://zalo.me/0919427448', SDT='0919427448';
+  function soanTin(){var ten=$('#f-name').value.trim(), sdt=$('#f-phone').value.trim(), hoi=$('#f-msg').value.trim();
+    return 'Chào vườn Phan Công Uẩn, mình cần tư vấn bưởi.\n'+(ten?'Tên: '+ten+'\n':'')+(sdt?'SĐT: '+sdt+'\n':'')+'Quan tâm: '+(pick?pick.value:'')+(hoi?'\nCâu hỏi: '+hoi:'');}
+  function chep(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(function(){return true},function(){return chepCu(t)})}
+    return Promise.resolve(chepCu(t));}
+  function chepCu(t){try{var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);var ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}}
+  var hop=null;
+  function moHop(tin,daChep){
+    if(!hop){hop=document.createElement('div');hop.className='doc';hop.setAttribute('role','dialog');hop.setAttribute('aria-modal','true');hop.setAttribute('aria-label','Gửi tin cho vườn');
+      hop.style.cssText='font-family:\'Be Vietnam Pro\',system-ui,sans-serif;position:fixed;inset:0;z-index:70;background:rgba(16,48,26,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+      hop.innerHTML='<div style="background:#fff;border-radius:22px;max-width:460px;width:100%;padding:22px 20px 20px;display:flex;flex-direction:column;gap:12px;font-family:inherit;max-height:92vh;overflow:auto">'
+      +'<b style="font-size:19px;color:#173D22">Gửi tin cho vườn</b>'
+      +'<p data-h-trang style="margin:0;font-size:14.5px;color:#3C4736;line-height:1.55"></p>'
+      +'<ol style="margin:0;padding-left:20px;font-size:14.5px;color:#3C4736;line-height:1.6"><li>Bấm <b>Mở Zalo</b> bên dưới.</li><li>Trong khung chat của vườn, <b>nhấn giữ ô nhập tin</b> rồi chọn <b>Dán</b>.</li><li>Bấm <b>Gửi</b>.</li></ol>'
+      +'<pre data-h-tin style="margin:0;white-space:pre-wrap;background:#FBF8F1;border:1px solid #E6E0D1;border-radius:12px;padding:12px;font:inherit;font-size:13.5px;color:#1D2A1B"></pre>'
+      +'<a data-h-zalo class="btn" href="'+ZALO+'" target="_blank" rel="noopener" style="text-align:center;background:#0068FF;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:999px">Mở Zalo</a>'
+      +'<a data-h-sms class="btn" style="text-align:center;border:1.5px solid #173D22;color:#173D22;text-decoration:none;font-weight:600;padding:13px;border-radius:999px">Gửi bằng tin nhắn SMS (đã soạn sẵn)</a>'
+      +'<button data-h-dong style="background:none;border:0;font:inherit;color:#5D6A55;padding:8px;cursor:pointer">Đóng</button></div>';
+      document.body.appendChild(hop);
+      hop.addEventListener('click',function(e){if(e.target===hop||e.target.hasAttribute('data-h-dong'))dongHop()});
+      $('[data-h-zalo]',hop).addEventListener('click',function(){if(window.gtag)gtag('event','zalo_click',{vi_tri:'form'})});
+      $('[data-h-sms]',hop).addEventListener('click',function(){if(window.gtag)gtag('event','sms_click',{vi_tri:'form'})});}
+    $('[data-h-trang]',hop).textContent=daChep?'Tin nhắn đã được chép sẵn. Zalo không cho trang web tự điền nội dung, nên bạn cần dán tin vào khung chat:':'Bạn chép đoạn tin bên dưới (nhấn giữ để chọn), rồi làm theo các bước:';
+    $('[data-h-tin]',hop).textContent=tin;
+    var ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+    $('[data-h-sms]',hop).href='sms:'+SDT+(ios?'&':'?')+'body='+encodeURIComponent(tin);
+    hop.hidden=false;document.body.style.overflow='hidden';}
+  function dongHop(){if(hop){hop.hidden=true;document.body.style.overflow=''}}
   if(send) send.addEventListener('click',function(e){
-    var ten=$('#f-name').value.trim(), sdt=$('#f-phone').value.trim(), hoi=$('#f-msg').value.trim();
-    var tin='Chào vườn Phan Công Uẩn, mình cần tư vấn bưởi.\n'+(ten?'Tên: '+ten+'\n':'')+(sdt?'SĐT: '+sdt+'\n':'')+'Quan tâm: '+(pick?pick.value:'')+(hoi?'\nCâu hỏi: '+hoi:'');
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tin).then(function(){if(note)note.textContent='Đã chép nội dung. Mở Zalo, dán vào ô chat và gửi cho vườn.'},function(){})}
-    if(window.gtag)gtag('event','zalo_click',{vi_tri:'form'});
+    e.preventDefault();
+    if(!$('#f-phone').value.trim()&&!$('#f-name').value.trim()){if(note)note.textContent='Bạn điền tên hoặc số điện thoại để vườn biết ai nhắn nhé.';$('#f-name').focus();return}
+    var tin=soanTin(); if(note)note.textContent='';
+    chep(tin).then(function(ok){moHop(tin,ok)});
   });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dongHop()});
   $$('a[href^="tel:"]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','call_click')})});
   $$('a[href*="zalo.me"]').forEach(function(a){if(a.id!=='send-zalo')a.addEventListener('click',function(){if(window.gtag)gtag('event','zalo_click')})});
 })();
